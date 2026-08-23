@@ -1,0 +1,804 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Price Predictor — AI Vehicle Valuation</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Grid -->
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <div class="brand">
+
+                <span class="brand-mark" aria-hidden="true">
+
+                    <svg
+                        viewBox="0 0 48 48"
+                        width="30"
+                        height="30"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+
+                        <path
+                            d="M6 28L9.5 17.5C10.3 15.1 12.6 13.5 15.1 13.5H32.9C35.4 13.5 37.7 15.1 38.5 17.5L42 28"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+
+                        <rect
+                            x="4"
+                            y="28"
+                            width="40"
+                            height="10"
+                            rx="3"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                        />
+
+                        <circle
+                            cx="13"
+                            cy="38"
+                            r="3.5"
+                            fill="currentColor"
+                        />
+
+                        <circle
+                            cx="35"
+                            cy="38"
+                            r="3.5"
+                            fill="currentColor"
+                        />
+
+                        <path
+                            d="M14 20.5H34"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </span>
+
+
+                <div class="brand-text">
+
+                    <h1>Car Price Predictor</h1>
+
+                    <p class="subtitle">
+                        AI-powered vehicle price estimation
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- API STATUS -->
+
+            <div
+                class="api-status"
+                id="apiStatus"
+                role="status"
+                aria-live="polite"
+            >
+
+                <span
+                    class="status-dot"
+                    id="statusDot"
+                ></span>
+
+                <span id="statusText">
+                    Checking API...
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="layout">
+
+
+        <!-- =================================================
+             LEFT: FORM
+             ================================================= -->
+
+        <section
+            class="panel form-panel"
+            aria-labelledby="form-title"
+        >
+
+            <div class="panel-head">
+
+                <h2 id="form-title">
+                    Enter Vehicle Details
+                </h2>
+
+                <p class="panel-sub">
+                    Fill in the specs below — our model handles the rest.
+                </p>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <form
+                id="predictForm"
+                novalidate
+            >
+
+
+                <!-- BRAND + MODEL -->
+
+                <div class="field-row">
+
+                    <div class="field">
+
+                        <label for="brand">
+                            Brand
+                        </label>
+
+                        <select
+                            id="brand"
+                            name="brand"
+                            aria-describedby="err-brand"
+                        >
+
+                            <option
+                                value=""
+                                disabled
+                                selected
+                            >
+                                Select brand
+                            </option>
+
+                        </select>
+
+                        <span
+                            class="field-error"
+                            id="err-brand"
+                            role="alert"
+                        ></span>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="model">
+                            Model
+                        </label>
+
+                        <select
+                            id="model"
+                            name="model"
+                            aria-describedby="err-model"
+                        >
+
+                            <option
+                                value=""
+                                disabled
+                                selected
+                            >
+                                Select model
+                            </option>
+
+                        </select>
+
+                        <span
+                            class="field-error"
+                            id="err-model"
+                            role="alert"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TRANSMISSION + FUEL -->
+
+                <div class="field-row">
+
+                    <div class="field">
+
+                        <label for="transmission">
+                            Transmission
+                        </label>
+
+                        <select
+                            id="transmission"
+                            name="transmission"
+                            aria-describedby="err-transmission"
+                        >
+
+                            <option
+                                value=""
+                                disabled
+                                selected
+                            >
+                                Select transmission
+                            </option>
+
+                            <option value="Automatic">
+                                Automatic
+                            </option>
+
+                            <option value="Manual">
+                                Manual
+                            </option>
+
+                            <option value="CVT">
+                                CVT
+                            </option>
+
+                            <option value="Single-Speed">
+                                Single-Speed
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                        <span
+                            class="field-error"
+                            id="err-transmission"
+                            role="alert"
+                        ></span>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="fuel_type">
+                            Fuel Type
+                        </label>
+
+                        <select
+                            id="fuel_type"
+                            name="fuel_type"
+                            aria-describedby="err-fuel_type"
+                        >
+
+                            <option
+                                value=""
+                                disabled
+                                selected
+                            >
+                                Select fuel type
+                            </option>
+
+                            <option value="Gasoline">
+                                Gasoline
+                            </option>
+
+                            <option value="Diesel">
+                                Diesel
+                            </option>
+
+                            <option value="Hybrid">
+                                Hybrid
+                            </option>
+
+                            <option value="Plug-In Hybrid">
+                                Plug-In Hybrid
+                            </option>
+
+                            <option value="Electric">
+                                Electric
+                            </option>
+
+                            <option value="E85 Flex Fuel">
+                                E85 Flex Fuel
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                        <span
+                            class="field-error"
+                            id="err-fuel_type"
+                            role="alert"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ENGINE -->
+
+                <div class="field">
+
+                    <label for="engine">
+                        Engine
+                    </label>
+
+                    <input
+                        type="text"
+                        id="engine"
+                        name="engine"
+                        placeholder="Example: 300HP 3.7L"
+                        aria-describedby="err-engine engine-hint"
+                    >
+
+                    <span
+                        class="field-hint"
+                        id="engine-hint"
+                    >
+                        Include horsepower and displacement,
+                        e.g. "300HP 3.7L"
+                    </span>
+
+                    <span
+                        class="field-error"
+                        id="err-engine"
+                        role="alert"
+                    ></span>
+
+                </div>
+
+
+                <!-- YEAR + MILEAGE -->
+
+                <div class="field-row">
+
+                    <div class="field">
+
+                        <label for="model_year">
+                            Model Year
+                        </label>
+
+                        <input
+                            type="number"
+                            id="model_year"
+                            name="model_year"
+                            min="1900"
+                            max="2026"
+                            value="2020"
+                            placeholder="2020"
+                            aria-describedby="err-model_year"
+                        >
+
+                        <span
+                            class="field-error"
+                            id="err-model_year"
+                            role="alert"
+                        ></span>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="milage">
+                            Mileage (miles)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="milage"
+                            name="milage"
+                            min="0"
+                            step="1"
+                            placeholder="50000"
+                            aria-describedby="err-milage"
+                        >
+
+                        <span
+                            class="field-error"
+                            id="err-milage"
+                            role="alert"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCIDENT + TITLE -->
+
+                <div class="field-row">
+
+                    <div class="field">
+
+                        <label for="accident">
+                            Accident History
+                        </label>
+
+                        <select
+                            id="accident"
+                            name="accident"
+                            aria-describedby="err-accident"
+                        >
+
+                            <option
+                                value=""
+                                disabled
+                                selected
+                            >
+                                Select accident history
+                            </option>
+
+                            <option value="None reported">
+                                None reported
+                            </option>
+
+                            <option value="At least 1 accident or damage reported">
+                                At least 1 accident or damage reported
+                            </option>
+
+                            <option value="Unknown">
+                                Unknown
+                            </option>
+
+                        </select>
+
+                        <span
+                            class="field-error"
+                            id="err-accident"
+                            role="alert"
+                        ></span>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="clean_title">
+                            Clean Title
+                        </label>
+
+                        <select
+                            id="clean_title"
+                            name="clean_title"
+                            aria-describedby="err-clean_title"
+                        >
+
+                            <option
+                                value=""
+                                disabled
+                                selected
+                            >
+                                Select title status
+                            </option>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                        </select>
+
+                        <span
+                            class="field-error"
+                            id="err-clean_title"
+                            role="alert"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="btn-primary"
+                        id="predictBtn"
+                    >
+
+                        <span
+                            class="btn-label"
+                            id="predictBtnLabel"
+                        >
+                            Predict Car Price
+                        </span>
+
+                        <span
+                            class="spinner"
+                            id="spinner"
+                            hidden
+                            aria-hidden="true"
+                        ></span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        id="resetBtn"
+                    >
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- =================================================
+             RIGHT: RESULT
+             ================================================= -->
+
+        <section
+            class="panel result-panel"
+            aria-labelledby="result-title"
+        >
+
+            <div class="panel-head">
+
+                <h2 id="result-title">
+                    Your Estimated Car Price
+                </h2>
+
+                <p
+                    class="panel-sub"
+                    id="resultSub"
+                >
+                    Enter vehicle information and click Predict
+                </p>
+
+            </div>
+
+
+            <!-- GAUGE -->
+
+            <div
+                class="gauge-wrap"
+                aria-hidden="true"
+            >
+
+                <svg
+                    class="gauge"
+                    viewBox="0 0 280 170"
+                    id="gaugeSvg"
+                >
+
+                    <defs>
+
+                        <linearGradient
+                            id="gaugeGradient"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="0%"
+                        >
+
+                            <stop
+                                offset="0%"
+                                stop-color="#4dd9e8"
+                            />
+
+                            <stop
+                                offset="55%"
+                                stop-color="#ff7a45"
+                            />
+
+                            <stop
+                                offset="100%"
+                                stop-color="#ff5b3d"
+                            />
+
+                        </linearGradient>
+
+                    </defs>
+
+
+                    <path
+                        class="gauge-track"
+                        d="M 30 150 A 110 110 0 0 1 250 150"
+                    />
+
+
+                    <path
+                        class="gauge-fill"
+                        id="gaugeFill"
+                        d="M 30 150 A 110 110 0 0 1 250 150"
+                        stroke-dasharray="345.6"
+                        stroke-dashoffset="345.6"
+                    />
+
+
+                    <g
+                        class="gauge-ticks"
+                        id="gaugeTicks"
+                    ></g>
+
+
+                    <line
+                        class="gauge-needle"
+                        id="gaugeNeedle"
+                        x1="140"
+                        y1="150"
+                        x2="140"
+                        y2="55"
+                    />
+
+
+                    <circle
+                        class="gauge-hub"
+                        cx="140"
+                        cy="150"
+                        r="8"
+                    />
+
+                </svg>
+
+
+                <div class="gauge-labels">
+
+                    <span>$0</span>
+
+                    <span>$75K</span>
+
+                    <span>$150K+</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <div class="price-readout">
+
+                <span
+                    class="price-label"
+                    id="priceLabel"
+                    hidden
+                >
+                    Estimated Price
+                </span>
+
+                <span
+                    class="price-value"
+                    id="priceValue"
+                >
+                    — — —
+                </span>
+
+            </div>
+
+
+            <!-- PREDICTION INFO -->
+
+            <div
+                class="prediction-info"
+                id="predictionInfo"
+                hidden
+            >
+
+                <h3>
+                    Prediction Information
+                </h3>
+
+
+                <dl>
+
+                    <div>
+                        <dt>Brand</dt>
+                        <dd id="infoBrand">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Model</dt>
+                        <dd id="infoModel">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Year</dt>
+                        <dd id="infoYear">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Mileage</dt>
+                        <dd id="infoMileage">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Fuel Type</dt>
+                        <dd id="infoFuel">—</dd>
+                    </div>
+
+                </dl>
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div
+                class="notice"
+                id="errorNotice"
+                hidden
+                role="alert"
+            >
+
+                <strong id="errorTitle">
+                    Prediction Failed
+                </strong>
+
+                <p id="errorMessage">
+                    Unable to connect to the prediction server.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="site-footer">
+
+        <p>
+            Estimates are model-generated and for informational purposes only.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
